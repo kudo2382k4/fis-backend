@@ -15,8 +15,11 @@ public class CorsConfig {
     public CorsFilter corsFilter() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
-        // Cho phép tất cả port Vite hay dùng (5173, 5174, 5175, 3000)
-        config.setAllowedOriginPatterns(List.of("http://localhost:*"));
+        config.setAllowedOriginPatterns(List.of(
+            "http://localhost:*",          // Local dev (all ports)
+            "https://*.vercel.app",        // Vercel deployments
+            "https://vercel.app"           // Vercel root
+        ));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setExposedHeaders(List.of("Authorization"));
