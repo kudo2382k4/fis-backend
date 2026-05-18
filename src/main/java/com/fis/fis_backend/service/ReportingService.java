@@ -1,8 +1,6 @@
 package com.fis.fis_backend.service;
 
-import com.fis.fis_backend.dto.DailyRevenueDto;
-import com.fis.fis_backend.dto.LowStockAlertDto;
-import com.fis.fis_backend.dto.StockMovementSummaryDto;
+import com.fis.fis_backend.dto.*;
 import com.fis.fis_backend.entity.InventoryTransaction;
 import com.fis.fis_backend.entity.ProductVariant;
 import com.fis.fis_backend.entity.TransactionType;
@@ -10,6 +8,7 @@ import com.fis.fis_backend.repository.InventoryTransactionRepository;
 import com.fis.fis_backend.repository.ProductVariantRepository;
 import com.fis.fis_backend.repository.SalesOrderRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -82,4 +81,20 @@ public class ReportingService {
             );
         }).collect(Collectors.toList());
     }
+
+    public List<TopSellingProductDto> getTopSellingProducts(LocalDate from, LocalDate to, int limit) {
+        return salesOrderRepository.findTopSellingProducts(from, to)
+                .stream().limit(limit).collect(Collectors.toList());
+    }
+
+    public List<RecentOrderDto> getRecentOrders(int limit) {
+        return salesOrderRepository.findRecentOrders()
+                .stream().limit(limit).collect(Collectors.toList());
+    }
+
+    public List<TopCustomerDto> getTopCustomers(int limit) {
+        return salesOrderRepository.findTopCustomers()
+                .stream().limit(limit).collect(Collectors.toList());
+    }
 }
+

@@ -38,4 +38,24 @@ public class ReportController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         return ResponseEntity.ok(service.getStockMovementSummary(from, to));
     }
+
+    @GetMapping("/top-selling-products")
+    public ResponseEntity<?> getTopSellingProducts(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam(defaultValue = "5") int limit) {
+        return ResponseEntity.ok(service.getTopSellingProducts(from, to, limit));
+    }
+
+    @GetMapping("/recent-orders")
+    public ResponseEntity<?> getRecentOrders(
+            @RequestParam(defaultValue = "10") int limit) {
+        return ResponseEntity.ok(service.getRecentOrders(limit));
+    }
+
+    @GetMapping("/top-customers")
+    public ResponseEntity<?> getTopCustomers(
+            @RequestParam(defaultValue = "5") int limit) {
+        return ResponseEntity.ok(service.getTopCustomers(limit));
+    }
 }
